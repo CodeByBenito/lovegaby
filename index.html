@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf5ee" />
+  <meta name="description" content="Uma pequena lembrança feita especialmente para a Gaby." />
+  <title>Para Gaby</title>
+
+  <!-- Favicon inline de coração em rosa seco -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%239e3b4a' d='M32 56C29 53 8 38.5 8 22.5 8 14 14.5 8 22.2 8c4.5 0 8.2 2.2 9.8 5.6C33.6 10.2 37.3 8 41.8 8 49.5 8 56 14 56 22.5 56 38.5 35 53 32 56z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fontes editoriais & manuscritas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Textura sutil de papel artesanal -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Camada de pétalas de rosa caindo suavemente -->
+  <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Camada de corações delicados ao tocar na tela -->
+  <div id="touch-hearts-layer" class="touch-hearts-layer" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       TELA DE ABERTURA: ENVELOPE LACRADO INTERATIVO
+  ======================================================================= -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="Envelope lacrado para Gaby">
+    <div class="envelope-stage">
+      <p id="env-etiqueta" class="eyebrow env-eyebrow">Uma pequena lembrança</p>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <!-- Ramo sutil atrás do envelope -->
+        <svg class="env-sprig env-sprig-left" viewBox="0 0 120 180" aria-hidden="true">
+          <path d="M95 168 C74 128, 56 88, 36 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M70 120 C42 114, 24 96, 30 82 C52 84, 66 100, 70 120 Z" fill="currentColor" opacity="0.26"/>
+          <path d="M54 84 C74 70, 84 52, 74 42 C58 50, 52 66, 54 84 Z" fill="currentColor" opacity="0.22"/>
+          <circle cx="34" cy="26" r="10" fill="#c76e7c" opacity="0.55"/>
+          <circle cx="31" cy="24" r="6" fill="#9e3b4a" opacity="0.72"/>
+        </svg>
+
+        <svg class="env-sprig env-sprig-right" viewBox="0 0 120 180" aria-hidden="true">
+          <path d="M25 168 C46 128, 64 88, 84 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M50 120 C78 114, 96 96, 90 82 C68 84, 54 100, 50 120 Z" fill="currentColor" opacity="0.26"/>
+          <path d="M66 84 C46 70, 36 52, 46 42 C62 50, 68 66, 66 84 Z" fill="currentColor" opacity="0.22"/>
+          <circle cx="86" cy="26" r="10" fill="#c76e7c" opacity="0.55"/>
+          <circle cx="89" cy="24" r="6" fill="#9e3b4a" opacity="0.72"/>
+        </svg>
+
+        <!-- Corpo do envelope -->
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Carta que desliza para cima ao abrir -->
+          <div class="envelope-letter-preview" aria-hidden="true">
+            <span class="letter-preview-heart">&#10084;</span>
+            <p class="letter-preview-title" id="env-preview-para">Para Gaby</p>
+            <div class="letter-preview-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <!-- Dobras frontais -->
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom">
+            <p class="envelope-front-to" id="env-para">Para Gaby</p>
+            <p class="envelope-front-sub" id="env-assinatura-frente">Feito pensando em você</p>
+          </div>
+
+          <!-- Aba superior em 3D -->
+          <div class="envelope-flap" id="envelope-flap"></div>
+
+          <!-- Selo de cera clicável -->
+          <button
+            type="button"
+            id="open-envelope-btn"
+            class="wax-seal-btn"
+            aria-label="Abrir envelope para Gaby"
+          >
+            <span class="wax-seal-ring" aria-hidden="true"></span>
+            <svg class="wax-seal-heart" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="M16 27.2C14.8 26.1 4.5 18.8 4.5 11.4 4.5 7.4 7.6 4.5 11.3 4.5c2.2 0 4 1.1 4.7 2.8.7-1.7 2.5-2.8 4.7-2.8 3.7 0 6.8 2.9 6.8 6.9 0 7.4-10.3 14.7-11.5 15.8z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="open-envelope-hint" class="env-hint-btn">
+        <span id="env-instrucao">Toque no selo para abrir</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CONTEÚDO PRINCIPAL (ÁLBUM DE MEMÓRIAS / SCRAPBOOK)
+  ======================================================================= -->
+  <main id="main-content" class="scrapbook-main" aria-hidden="true">
+    <!-- Cabeçalho romântico -->
+    <header class="hero-section reveal-on-scroll">
+      <div class="hero-rose-emblem bloom-rose" data-bloom aria-hidden="true">
+        <svg viewBox="0 0 220 96" class="botanical-svg">
+          <!-- Ramos laterais -->
+          <path class="draw-stem" d="M24 58 Q66 56 104 48" />
+          <path class="draw-stem" d="M196 58 Q154 56 116 48" />
+          <!-- Folhas -->
+          <path class="bloom-leaf leaf-1" d="M68 54 C54 38, 36 38, 34 48 C46 58, 60 58, 68 54 Z" />
+          <path class="bloom-leaf leaf-2" d="M84 52 C74 68, 58 74, 52 66 C60 54, 72 50, 84 52 Z" />
+          <path class="bloom-leaf leaf-3" d="M152 54 C166 38, 184 38, 186 48 C174 58, 160 58, 152 54 Z" />
+          <path class="bloom-leaf leaf-4" d="M136 52 C146 68, 162 74, 168 66 C160 54, 148 50, 136 52 Z" />
+          <!-- Rosa central que desabrocha -->
+          <g class="rose-head" transform="translate(110 46)">
+            <ellipse class="petal p-outer-1" cx="-14" cy="4" rx="16" ry="12" transform="rotate(-22 -14 4)" />
+            <ellipse class="petal p-outer-2" cx="14" cy="4" rx="16" ry="12" transform="rotate(22 14 4)" />
+            <ellipse class="petal p-outer-3" cx="0" cy="-10" rx="15" ry="13" />
+            <ellipse class="petal p-mid-1" cx="-8" cy="-1" rx="11" ry="10" transform="rotate(-14 -8 -1)" />
+            <ellipse class="petal p-mid-2" cx="8" cy="-1" rx="11" ry="10" transform="rotate(14 8 -1)" />
+            <circle class="petal p-core" cx="0" cy="-2" r="8" />
+            <path class="petal-swirl" d="M-4 -2 C-4 -6, 3 -7, 4 -3 C5 1, -1 4, -3 1" />
+          </g>
+        </svg>
+      </div>
+
+      <p id="hero-etiqueta" class="eyebrow">Um cantinho só seu</p>
+      <h1 id="hero-titulo" class="hero-title">Meu amor, você deixa tudo mais bonito</h1>
+      <p id="hero-subtitulo" class="hero-subtitle"></p>
+    </header>
+
+    <!-- =====================================================================
+         SEÇÃO 1: CARD DA MÚSICA DO SPOTIFY
+    ===================================================================== -->
+    <section class="section-block spotify-section reveal-on-scroll" aria-labelledby="spotify-heading">
+      <div class="scrapbook-card spotify-card">
+        <span class="washi-tape washi-top-center washi-dourada" aria-hidden="true"></span>
+
+        <div class="spotify-header">
+          <div class="vinyl-badge" aria-hidden="true">
+            <span class="vinyl-grooves"></span>
+            <span class="vinyl-center"></span>
+          </div>
+          <div class="spotify-intro">
+            <p id="music-etiqueta" class="eyebrow eyebrow-left">Nossa trilha sonora</p>
+            <h2 id="spotify-heading" class="section-title-sm">Dê o play antes de ler</h2>
+            <p id="music-descricao" class="music-desc"></p>
+          </div>
+        </div>
+
+        <div id="spotify-embed-container" class="spotify-embed-container"></div>
+
+        <div class="spotify-actions">
+          <a
+            id="spotify-open-link"
+            href="https://open.spotify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-spotify"
+          >
+            <svg viewBox="0 0 24 24" class="spotify-icon" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.36-1.44-5.33-1.77-8.83-.97-.34.08-.68-.13-.76-.47-.08-.34.13-.68.47-.76 3.83-.88 7.11-.5 9.77 1.13.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.7-1.66-6.82-2.14-10.01-1.17-.42.13-.87-.11-1-.53-.13-.42.11-.87.53-1 3.65-1.11 8.19-.57 11.3 1.35.37.23.49.71.26 1.09zm.11-2.83c-3.24-1.92-8.58-2.1-11.67-1.16-.5.15-1.02-.13-1.17-.62-.15-.5.13-1.02.62-1.17 3.55-1.08 9.45-.87 13.18 1.34.45.27.59.85.33 1.3-.27.44-.85.58-1.29.31z"
+              />
+            </svg>
+            <span id="music-btn-text">Abrir no Spotify</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor botânico com rosa animada ao rolar -->
+    <div class="botanical-divider bloom-rose" data-bloom aria-hidden="true">
+      <svg viewBox="0 0 280 76" class="botanical-svg">
+        <path class="draw-stem" d="M18 38 C72 38, 102 38, 128 38" />
+        <path class="draw-stem" d="M262 38 C208 38, 178 38, 152 38" />
+        <path class="bloom-leaf leaf-1" d="M104 38 C94 22, 76 20, 74 30 C84 40, 96 42, 104 38 Z" />
+        <path class="bloom-leaf leaf-3" d="M176 38 C186 22, 204 20, 206 30 C196 40, 184 42, 176 38 Z" />
+        <g class="rose-head" transform="translate(140 38)">
+          <ellipse class="petal p-outer-1" cx="-10" cy="3" rx="12" ry="9" transform="rotate(-20 -10 3)" />
+          <ellipse class="petal p-outer-2" cx="10" cy="3" rx="12" ry="9" transform="rotate(20 10 3)" />
+          <ellipse class="petal p-outer-3" cx="0" cy="-8" rx="11" ry="10" />
+          <circle class="petal p-core" cx="0" cy="-1" r="6.5" />
+          <path class="petal-swirl" d="M-3 -1 C-3 -4.5, 2.5 -5, 3 -2 C4 1, -1 3, -2.5 1" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- =====================================================================
+         SEÇÃO 2: CARTA PRINCIPAL ("PARA VOCÊ, GABY")
+    ===================================================================== -->
+    <section class="section-block letter-section reveal-on-scroll" aria-labelledby="letter-greeting">
+      <article class="letter-sheet">
+        <span class="washi-tape washi-corner-left washi-rosa" aria-hidden="true"></span>
+        <span class="washi-tape washi-corner-right washi-salvia" aria-hidden="true"></span>
+
+        <!-- Marca d'água delicada de rosa no canto da carta -->
+        <svg class="letter-watermark" viewBox="0 0 160 160" aria-hidden="true">
+          <path d="M80 144 C78 112, 82 88, 86 64" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M81 108 C56 100, 44 82, 54 72 C70 78, 78 92, 81 108 Z" fill="currentColor" opacity="0.28"/>
+          <path d="M83 94 C106 84, 118 68, 108 58 C92 64, 86 78, 83 94 Z" fill="currentColor" opacity="0.24"/>
+          <circle cx="88" cy="48" r="22" fill="currentColor" opacity="0.2"/>
+          <circle cx="88" cy="48" r="12" fill="currentColor" opacity="0.28"/>
+        </svg>
+
+        <p id="letter-date" class="letter-date">Feito especialmente para você</p>
+        <h2 id="letter-greeting" class="letter-greeting">Oi, Gaby,</h2>
+
+        <div id="letter-body" class="letter-body"></div>
+
+        <footer class="letter-footer">
+          <p id="letter-closing" class="letter-closing">Com todo o meu carinho,</p>
+          <p id="letter-signature" class="letter-signature">Gui</p>
+          <p id="letter-ps" class="letter-ps"></p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Segundo divisor botânico -->
+    <div class="botanical-divider bloom-rose" data-bloom aria-hidden="true">
+      <svg viewBox="0 0 280 76" class="botanical-svg">
+        <path class="draw-stem" d="M18 38 C72 38, 102 38, 128 38" />
+        <path class="draw-stem" d="M262 38 C208 38, 178 38, 152 38" />
+        <path class="bloom-leaf leaf-2" d="M106 38 C96 54, 78 56, 76 46 C86 36, 98 34, 106 38 Z" />
+        <path class="bloom-leaf leaf-4" d="M174 38 C184 54, 202 56, 204 46 C194 36, 182 34, 174 38 Z" />
+        <g class="rose-head" transform="translate(140 38)">
+          <ellipse class="petal p-outer-1" cx="-10" cy="3" rx="12" ry="9" transform="rotate(-20 -10 3)" />
+          <ellipse class="petal p-outer-2" cx="10" cy="3" rx="12" ry="9" transform="rotate(20 10 3)" />
+          <ellipse class="petal p-outer-3" cx="0" cy="-8" rx="11" ry="10" />
+          <circle class="petal p-core" cx="0" cy="-1" r="6.5" />
+          <path class="petal-swirl" d="M-3 -1 C-3 -4.5, 2.5 -5, 3 -2 C4 1, -1 3, -2.5 1" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- =====================================================================
+         SEÇÃO 3: MURAL DE POLAROIDS
+    ===================================================================== -->
+    <section class="section-block gallery-section reveal-on-scroll" aria-labelledby="gallery-heading">
+      <div class="section-header-centered">
+        <p id="gallery-etiqueta" class="eyebrow">Nosso álbum</p>
+        <h2 id="gallery-heading" class="section-title">Lembranças que eu guardo com carinho</h2>
+        <p id="gallery-subtitulo" class="section-subtitle"></p>
+      </div>
+
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         RODAPÉ INTERATIVO ROMÂNTICO
+    ===================================================================== -->
+    <footer class="closing-section reveal-on-scroll">
+      <div class="closing-card">
+        <div class="closing-rose bloom-rose" data-bloom aria-hidden="true">
+          <svg viewBox="0 0 90 96" class="botanical-svg">
+            <path class="draw-stem" d="M45 86 C44 68, 45 54, 45 38" />
+            <path class="bloom-leaf leaf-1" d="M44 66 C26 60, 18 48, 25 41 C35 45, 42 55, 44 66 Z" />
+            <path class="bloom-leaf leaf-3" d="M46 58 C64 52, 72 40, 65 33 C55 37, 48 47, 46 58 Z" />
+            <g class="rose-head" transform="translate(45 30)">
+              <ellipse class="petal p-outer-1" cx="-11" cy="4" rx="13" ry="10" transform="rotate(-22 -11 4)" />
+              <ellipse class="petal p-outer-2" cx="11" cy="4" rx="13" ry="10" transform="rotate(22 11 4)" />
+              <ellipse class="petal p-outer-3" cx="0" cy="-8" rx="12" ry="11" />
+              <circle class="petal p-core" cx="0" cy="-1" r="7" />
+              <path class="petal-swirl" d="M-3.5 -1 C-3.5 -5, 2.5 -5.5, 3.5 -2 C4.5 1.5, -1 3.5, -2.5 1" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 id="closing-title" class="closing-title">Para lembrar sempre</h2>
+        <p id="closing-text" class="closing-text"></p>
+
+        <button type="button" id="shower-love-btn" class="btn-love">
+          <svg viewBox="0 0 24 24" class="btn-love-heart" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            />
+          </svg>
+          <span id="closing-btn-text">Mandar mais flores e corações</span>
+        </button>
+
+        <p id="whisper-note" class="whisper-note" aria-live="polite"></p>
+      </div>
+
+      <p class="made-with-love">
+        Feito com carinho para <span id="footer-destinataria">Gaby</span>
+      </p>
+    </footer>
+  </main>
+
+  <!-- =======================================================================
+       LIGHTBOX DAS FOTOS POLAROID
+  ======================================================================= -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Fechar foto">
+        &times;
+      </button>
+
+      <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Foto anterior">
+        &#8249;
+      </button>
+
+      <figure class="lightbox-polaroid">
+        <div class="lightbox-image-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-meta">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div class="lightbox-meta-row">
+            <span id="lightbox-date" class="lightbox-date"></span>
+            <span id="lightbox-counter" class="lightbox-counter"></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Próxima foto">
+        &#8250;
+      </button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
